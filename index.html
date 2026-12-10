@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KK Mart 3D Pop Up Event</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #1f2924 0%, #111614 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+        }
+
+        /* Header & Title */
+        .header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(255, 204, 0, 0.15);
+            color: #ffd000;
+            border: 1px solid rgba(255, 204, 0, 0.35);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #ffffff 0%, #d4e8dc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Controls Guide Bar */
+        .controls-guide {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .guide-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            color: #d1d5db;
+        }
+
+        .guide-pill strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Main 3D Viewer Card */
+        .viewer-card {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            height: 600px;
+            background: linear-gradient(180deg, #2a332f 0%, #1c221f 100%);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            overflow: hidden;
+        }
+
+        model-viewer {
+            width: 100%;
+            height: 100%;
+            --poster-color: transparent;
+        }
+
+        /* Camera Preset Buttons inside Viewer */
+        .camera-presets {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            background: rgba(17, 22, 20, 0.75);
+            backdrop-filter: blur(10px);
+            padding: 6px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            z-index: 10;
+        }
+
+        .preset-btn {
+            background: transparent;
+            color: #e5e7eb;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .preset-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        .preset-btn.active {
+            background: #15803d;
+            color: #ffffff;
+            box-shadow: 0 2px 10px rgba(21, 128, 61, 0.5);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 22px;
+            }
+            .viewer-card {
+                height: 480px;
+                border-radius: 18px;
+            }
+            .guide-pill {
+                font-size: 12px;
+                padding: 5px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <span class="badge">Interactive 3D Showcase</span>
+        <h1>KK Mart 3D Pop Up Event</h1>
+    </header>
+
+    <!-- Controls Guide above 3D Viewer -->
+    <div class="controls-guide">
+        <div class="guide-pill">
+            <span>🖱️</span>
+            <span><strong>Left Click + Drag:</strong> Rotate View</span>
+        </div>
+        <div class="guide-pill">
+            <span>✋</span>
+            <span><strong>Right Click + Drag:</strong> Pan View</span>
+        </div>
+        <div class="guide-pill">
+            <span>🔍</span>
+            <span><strong>Scroll:</strong> Zoom In / Out</span>
+        </div>
+    </div>
+
+    <!-- 3D Model Container -->
+    <main class="viewer-card">
+        <model-viewer 
+            id="kkViewer"
+            alt="KK Mart 3D Pop Up Event Booth" 
+            src="Asset/final mix kk booth ex to web 2.gltf"
+            autoplay
+            camera-controls
+            touch-action="none"
+            shadow-intensity="1"
+            camera-orbit="30deg 70deg 105%"
+            min-camera-orbit="auto 0deg auto"
+            max-camera-orbit="auto 85deg auto">
+        </model-viewer>
+
+        <!-- Quick Camera Angle Presets -->
+        <div class="camera-presets">
+            <button class="preset-btn active" onclick="setCameraView('30deg 70deg 105%', this)">Front View</button>
+            <button class="preset-btn" onclick="setCameraView('0deg 0deg 110%', this)">Top View</button>
+            <button class="preset-btn" onclick="setCameraView('-45deg 65deg 105%', this)">Side View</button>
+        </div>
+    </main>
+
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+
+    <script>
+        const viewer = document.querySelector('#kkViewer');
+
+        function setCameraView(orbit, clickedBtn) {
+            viewer.cameraOrbit = orbit;
+            viewer.cameraTarget = 'auto auto auto'; // Reset pan position to model center
+
+            // Update active button state
+            document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
+            clickedBtn.classList.add('active');
+        }
+    </script>
+
+</body>
+
+</html>
